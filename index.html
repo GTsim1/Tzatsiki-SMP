@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tzatsiki SMP | Fresh Survival, Custom Systems</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --yogurt: #f8f5ef;
+      --foam: #fffdf9;
+      --sea: #5eaac0;
+      --sea-deep: #164653;
+      --olive: #7f9950;
+      --cucumber: #cfe288;
+      --mint: #8cd1b4;
+      --clay: #de8c63;
+      --salt: #d8d2c2;
+      --ink: #1f2b2f;
+      --ink-soft: #496269;
+      --panel: rgba(255, 253, 249, 0.78);
+      --panel-strong: rgba(255, 255, 255, 0.94);
+      --shadow: 0 28px 60px rgba(22, 70, 83, 0.14);
+      --radius-lg: 28px;
+      --radius-md: 20px;
+      --radius-sm: 14px;
+      --max-width: 1200px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Manrope", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(207, 226, 136, 0.55), transparent 24%),
+        radial-gradient(circle at top right, rgba(94, 170, 192, 0.24), transparent 30%),
+        linear-gradient(180deg, #f5efe3 0%, #f7f4ec 35%, #fdfbf7 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.2;
+      background-image:
+        radial-gradient(circle at 1px 1px, rgba(22, 70, 83, 0.18) 1px, transparent 0),
+        linear-gradient(135deg, rgba(94, 170, 192, 0.06), transparent 42%);
+      background-size: 30px 30px, cover;
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.4), transparent 84%);
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .shell {
+      width: calc(100% - 32px);
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 12px;
+      z-index: 20;
+      width: calc(100% - 32px);
+      max-width: var(--max-width);
+      margin: 18px auto 0;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      border: 1px solid rgba(22, 70, 83, 0.08);
+      border-radius: 999px;
+      background: rgba(255, 252, 245, 0.8);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 18px 30px rgba(31, 43, 47, 0.08);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      font-size: 0.88rem;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.4)),
+        linear-gradient(135deg, var(--sea), var(--olive));
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.65);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .brand-mark::before,
+    .brand-mark::after {
+      content: "";
+      position: absolute;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72);
+    }
+
+    .brand-mark::before {
+      width: 26px;
+      height: 6px;
+      top: 11px;
+      left: 7px;
+      transform: rotate(-16deg);
+    }
+
+    .brand-mark::after {
+      width: 20px;
+      height: 6px;
+      bottom: 10px;
+      right: 8px;
+      transform: rotate(12deg);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 14px;
+      color: var(--ink-soft);
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .nav-links a {
+      padding: 6px 10px;
+      border-radius: 999px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      background: rgba(94, 170, 192, 0.12);
+      color: var(--sea-deep);
+      outline: none;
+    }
+
+    .hero {
+      padding: 56px 0 34px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .hero-grid > *,
+    .feature-grid > *,
+    .story-grid > *,
+    .plugin-grid > *,
+    .sub-grid > *,
+    .trade-checks > * {
+      min-width: 0;
+    }
+
+    .hero-copy,
+    .hero-panel,
+    .section-card,
+    .feature-card,
+    .plugin-card,
+    .mode-card,
+    .cta-card {
+      border: 1px solid rgba(22, 70, 83, 0.08);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-copy {
+      position: relative;
+      padding: 38px;
+      border-radius: var(--radius-lg);
+      background:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.9), rgba(255, 252, 246, 0.76)),
+        linear-gradient(180deg, rgba(94, 170, 192, 0.12), transparent 34%);
+      overflow: hidden;
+    }
+
+    .hero-copy::after {
+      content: "";
+      position: absolute;
+      inset: auto -90px -90px auto;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(207, 226, 136, 0.55), transparent 65%);
+      filter: blur(10px);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.82);
+      color: var(--sea-deep);
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-size: 0.76rem;
+      margin-bottom: 20px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--olive), var(--sea));
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: "Fraunces", serif;
+      margin: 0;
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+    }
+
+    h1 {
+      font-size: clamp(3rem, 8vw, 5.9rem);
+      max-width: 10ch;
+      text-wrap: balance;
+    }
+
+    .hero-copy p {
+      max-width: 60ch;
+      font-size: 1.07rem;
+      line-height: 1.8;
+      margin: 22px 0 0;
+      color: var(--ink-soft);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 30px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 50px;
+      padding: 0 20px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.96rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .button:hover,
+    .button:focus-visible {
+      transform: translateY(-2px);
+      outline: none;
+    }
+
+    .button-primary {
+      background: linear-gradient(135deg, var(--sea-deep), var(--sea));
+      color: #fff;
+      box-shadow: 0 18px 30px rgba(22, 70, 83, 0.2);
+    }
+
+    .button-secondary {
+      color: var(--sea-deep);
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid rgba(22, 70, 83, 0.1);
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .stat {
+      padding: 16px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(22, 70, 83, 0.07);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--sea-deep);
+    }
+
+    .stat span {
+      display: block;
+      margin-top: 6px;
+      color: var(--ink-soft);
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+
+    .hero-panel {
+      position: relative;
+      padding: 28px;
+      border-radius: var(--radius-lg);
+      background:
+        linear-gradient(180deg, rgba(22, 70, 83, 0.94), rgba(30, 90, 103, 0.95)),
+        radial-gradient(circle at top right, rgba(255, 255, 255, 0.2), transparent 30%);
+      color: #f4fbfc;
+      overflow: hidden;
+    }
+
+    .hero-panel::before {
+      content: "";
+      position: absolute;
+      inset: auto 16px 16px auto;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(207, 226, 136, 0.26), transparent 70%);
+    }
+
+    .hero-panel h2 {
+      font-size: clamp(1.9rem, 3vw, 2.6rem);
+      margin-bottom: 16px;
+    }
+
+    .hero-panel p {
+      color: rgba(244, 251, 252, 0.82);
+      line-height: 1.75;
+      margin: 0 0 22px;
+    }
+
+    .loop-list {
+      display: grid;
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .loop-step {
+      position: relative;
+      padding: 18px 18px 18px 58px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .loop-step::before {
+      content: attr(data-step);
+      position: absolute;
+      left: 18px;
+      top: 18px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      color: var(--sea-deep);
+      background: linear-gradient(135deg, var(--cucumber), #fff6d7);
+    }
+
+    .loop-step strong {
+      display: block;
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+
+    .loop-step span {
+      display: block;
+      font-size: 0.93rem;
+      line-height: 1.6;
+      color: rgba(244, 251, 252, 0.8);
+    }
+
+    .section {
+      padding: 28px 0;
+    }
+
+    .section-intro {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+
+    .section-intro h2 {
+      font-size: clamp(2rem, 4vw, 3.1rem);
+    }
+
+    .section-intro p {
+      max-width: 52ch;
+      margin: 0;
+      line-height: 1.75;
+      color: var(--ink-soft);
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .feature-card {
+      padding: 24px;
+      border-radius: 24px;
+      background: var(--panel);
+      backdrop-filter: blur(10px);
+    }
+
+    .feature-card h3 {
+      font-size: 1.42rem;
+      margin-bottom: 10px;
+    }
+
+    .feature-card p {
+      margin: 0;
+      color: var(--ink-soft);
+      line-height: 1.7;
+      font-size: 0.96rem;
+    }
+
+    .tag-row,
+    .command-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .tag,
+    .command {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      padding: 0 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.01em;
+    }
+
+    .tag {
+      color: var(--sea-deep);
+      background: rgba(94, 170, 192, 0.13);
+      border: 1px solid rgba(94, 170, 192, 0.14);
+    }
+
+    .command {
+      color: #f7fbfc;
+      background: rgba(22, 70, 83, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-family: "Manrope", sans-serif;
+    }
+
+    .story-card {
+      padding: 34px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(247, 244, 236, 0.86));
+      position: relative;
+      overflow: hidden;
+    }
+
+    .story-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(94, 170, 192, 0.06), transparent 25%),
+        linear-gradient(180deg, rgba(207, 226, 136, 0.14), transparent 35%);
+      pointer-events: none;
+    }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .story-step {
+      position: relative;
+      padding: 22px 18px 18px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(22, 70, 83, 0.08);
+    }
+
+    .story-step .step-number {
+      display: inline-grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--cucumber), #fff0ce);
+      color: var(--sea-deep);
+      margin-bottom: 14px;
+    }
+
+    .story-step h3 {
+      font-size: 1.28rem;
+      margin-bottom: 10px;
+    }
+
+    .story-step p {
+      margin: 0;
+      line-height: 1.7;
+      color: var(--ink-soft);
+      font-size: 0.95rem;
+    }
+
+    .plugins {
+      display: grid;
+      gap: 20px;
+    }
+
+    .plugin-card {
+      padding: 30px;
+      border-radius: var(--radius-lg);
+      background: var(--panel-strong);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .plugin-card::after {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--sea), var(--mint), var(--olive), var(--clay));
+      opacity: 0.92;
+    }
+
+    .plugin-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .plugin-top h3 {
+      font-size: clamp(1.9rem, 4vw, 2.7rem);
+      margin-bottom: 8px;
+    }
+
+    .plugin-top p {
+      max-width: 60ch;
+      margin: 0;
+      line-height: 1.75;
+      color: var(--ink-soft);
+    }
+
+    .plugin-kicker {
+      display: inline-flex;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(127, 153, 80, 0.12);
+      color: var(--sea-deep);
+      font-weight: 800;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .plugin-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .detail-panel,
+    .side-panel,
+    .sub-card {
+      padding: 22px;
+      border-radius: 22px;
+      border: 1px solid rgba(22, 70, 83, 0.08);
+      background: rgba(249, 247, 241, 0.78);
+    }
+
+    .detail-panel h4,
+    .side-panel h4,
+    .sub-card h4 {
+      margin: 0 0 10px;
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--sea-deep);
+    }
+
+    .detail-panel p,
+    .side-panel p,
+    .sub-card p {
+      margin: 0;
+      line-height: 1.7;
+      color: var(--ink-soft);
+      font-size: 0.95rem;
+    }
+
+    .bullet-list {
+      margin: 14px 0 0;
+      padding-left: 18px;
+      color: var(--ink-soft);
+      line-height: 1.8;
+    }
+
+    .bullet-list li + li {
+      margin-top: 4px;
+    }
+
+    .modes {
+      display: grid;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .mode-card {
+      padding: 16px 18px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.82), rgba(246, 241, 231, 0.82));
+    }
+
+    .mode-card strong {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--sea-deep);
+      font-size: 0.98rem;
+    }
+
+    .mode-card span {
+      display: block;
+      color: var(--ink-soft);
+      font-size: 0.92rem;
+      line-height: 1.6;
+    }
+
+    .sub-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .trade-checks {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .check-card {
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.76);
+      border: 1px solid rgba(22, 70, 83, 0.08);
+    }
+
+    .check-card strong {
+      display: block;
+      margin-bottom: 7px;
+      color: var(--sea-deep);
+      font-size: 1rem;
+    }
+
+    .check-card span {
+      display: block;
+      color: var(--ink-soft);
+      line-height: 1.65;
+      font-size: 0.93rem;
+    }
+
+    .cta {
+      padding: 26px 0 70px;
+    }
+
+    .cta-card {
+      padding: 34px;
+      border-radius: var(--radius-lg);
+      background:
+        linear-gradient(135deg, rgba(22, 70, 83, 0.96), rgba(63, 122, 103, 0.95)),
+        radial-gradient(circle at top right, rgba(255, 255, 255, 0.14), transparent 28%);
+      color: #f6fbfb;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-card::after {
+      content: "";
+      position: absolute;
+      inset: auto -30px -60px auto;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(207, 226, 136, 0.35), transparent 70%);
+      filter: blur(4px);
+    }
+
+    .cta-card h2 {
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      margin-bottom: 12px;
+    }
+
+    .cta-card p {
+      max-width: 60ch;
+      color: rgba(246, 251, 251, 0.84);
+      line-height: 1.8;
+      margin: 0;
+    }
+
+    .footer-note {
+      margin-top: 22px;
+      color: rgba(246, 251, 251, 0.76);
+      font-size: 0.94rem;
+      line-height: 1.7;
+    }
+
+    [data-reveal] {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+      transition-delay: calc(var(--delay, 0) * 70ms);
+    }
+
+    [data-reveal].visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 1040px) {
+      .hero-grid,
+      .plugin-grid,
+      .feature-grid,
+      .story-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .feature-grid,
+      .story-grid {
+        gap: 16px;
+      }
+
+      .sub-grid,
+      .trade-checks,
+      .hero-stats {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .topbar {
+        position: static;
+        border-radius: 26px;
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .brand,
+      .nav-links {
+        justify-content: center;
+      }
+
+      .hero,
+      .section,
+      .cta {
+        padding-top: 22px;
+      }
+
+      .hero-copy,
+      .hero-panel,
+      .story-card,
+      .plugin-card,
+      .cta-card {
+        padding: 24px;
+      }
+
+      h1 {
+        font-size: clamp(2.35rem, 12vw, 3.5rem);
+        max-width: 100%;
+      }
+
+      .sub-grid,
+      .trade-checks,
+      .hero-stats {
+        grid-template-columns: 1fr;
+      }
+
+      .button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>Tzatsiki SMP</span>
+    </a>
+    <nav class="nav-links" aria-label="Section navigation">
+      <a href="#systems">Systems</a>
+      <a href="#flow">How It Works</a>
+      <a href="#plugins">Plugins</a>
+      <a href="#join">Server Feel</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="shell hero-grid">
+        <article class="hero-copy" data-reveal style="--delay: 0;">
+          <span class="eyebrow">Mediterranean Survival Energy</span>
+          <h1>Tzatsiki SMP</h1>
+          <p>
+            Crisp survival, custom mechanics, and a fresh server identity. Tzatsiki SMP mixes chill exploration with smart plugin systems: gamble your ore haul, mine with amethyst-powered tools, warp through clean menus, and trade without the usual chaos.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#plugins">Explore the Plugins</a>
+            <a class="button button-secondary" href="#flow">See the Gameplay Loop</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat">
+              <strong>4</strong>
+              <span>Core custom systems built into everyday survival.</span>
+            </div>
+            <div class="stat">
+              <strong>GUI-first</strong>
+              <span>Menus over command spam, with cleaner player flow.</span>
+            </div>
+            <div class="stat">
+              <strong>Safe</strong>
+              <span>Saved rewards, protected trades, and reliable teleports.</span>
+            </div>
+          </div>
+        </article>
+
+        <aside class="hero-panel" data-reveal style="--delay: 1;">
+          <h2>The Tzatsiki Loop</h2>
+          <p>
+            The server is built around smooth progression instead of clutter. Every system feeds into the next, so players always have something satisfying to do with their loot, travel, and gear.
+          </p>
+          <div class="loop-list">
+            <div class="loop-step" data-step="1">
+              <strong>Mine smarter</strong>
+              <span>Use amethyst tools for 3x3 tunnels, fast tree felling, and custom mob capture.</span>
+            </div>
+            <div class="loop-step" data-step="2">
+              <strong>Spend your haul</strong>
+              <span>Convert ores into spins inside a slot-style OreBetting menu with prize pools and auto-spin modes.</span>
+            </div>
+            <div class="loop-step" data-step="3">
+              <strong>Move with purpose</strong>
+              <span>Jump through public warps or named personal homes using guided countdown teleports.</span>
+            </div>
+            <div class="loop-step" data-step="4">
+              <strong>Trade without risk</strong>
+              <span>Swap items through a shared GUI where both players must confirm before anything moves.</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="systems" class="section">
+      <div class="shell">
+        <div class="section-intro" data-reveal style="--delay: 0;">
+          <div>
+            <span class="eyebrow">Core Systems</span>
+            <h2>What makes the server tick</h2>
+          </div>
+          <p>
+            Tzatsiki SMP is not just survival with extra commands. It is a custom flow where gathering, mobility, loot, and player interaction all run through polished mechanics that feel connected.
+          </p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card" data-reveal style="--delay: 1;">
+            <h3>Ore turns into excitement</h3>
+            <p>Valuable resources are not only for crafting. Players can feed supported ores into OreBetting and turn mining sessions into prize spins.</p>
+            <div class="tag-row">
+              <span class="tag">Configurable values</span>
+              <span class="tag">Persistent spins</span>
+            </div>
+          </article>
+
+          <article class="feature-card" data-reveal style="--delay: 2;">
+            <h3>Tools feel special</h3>
+            <p>Amethyst gear changes how players gather materials, clear trees, and even transport mobs, making routine survival feel custom.</p>
+            <div class="tag-row">
+              <span class="tag">3x3 mining</span>
+              <span class="tag">Mob capture</span>
+            </div>
+          </article>
+
+          <article class="feature-card" data-reveal style="--delay: 3;">
+            <h3>Travel is cleaner</h3>
+            <p>Warp and home menus replace memory-heavy command lists with visual choices, countdowns, and movement-based cancel protection.</p>
+            <div class="tag-row">
+              <span class="tag">4 home slots</span>
+              <span class="tag">7 second countdown</span>
+            </div>
+          </article>
+
+          <article class="feature-card" data-reveal style="--delay: 4;">
+            <h3>Trading is trustworthy</h3>
+            <p>SimpleTrade keeps deals readable and safe, with ready checks, inventory-space validation, and automatic item returns on cancel or disconnect.</p>
+            <div class="tag-row">
+              <span class="tag">Ready reset</span>
+              <span class="tag">Item return safety</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="flow" class="section">
+      <div class="shell">
+        <article class="story-card section-card" data-reveal style="--delay: 0;">
+          <div class="section-intro">
+            <div>
+              <span class="eyebrow">How It Works</span>
+              <h2>A full survival loop, not random features</h2>
+            </div>
+            <p>
+              The server works best when you look at it as a cycle. You gather faster, travel smarter, use your loot in interesting ways, and trade safely with the rest of the world.
+            </p>
+          </div>
+
+          <div class="story-grid">
+            <div class="story-step" data-reveal style="--delay: 1;">
+              <span class="step-number">01</span>
+              <h3>Gather</h3>
+              <p>Mine tunnels with the Amethyst Pickaxe, shred trees with the Amethyst Axe, and stack resources faster than vanilla survival.</p>
+            </div>
+            <div class="story-step" data-reveal style="--delay: 2;">
+              <span class="step-number">02</span>
+              <h3>Convert</h3>
+              <p>Take supported ores to the OreBetting GUI, turn points into spins, and chase a prize pool without losing unclaimed rewards.</p>
+            </div>
+            <div class="story-step" data-reveal style="--delay: 3;">
+              <span class="step-number">03</span>
+              <h3>Navigate</h3>
+              <p>Use public warps to reach server landmarks or save up to four personal homes with names that match your bases and farms.</p>
+            </div>
+            <div class="story-step" data-reveal style="--delay: 4;">
+              <span class="step-number">04</span>
+              <h3>Trade</h3>
+              <p>When you need gear, drops, or supplies from other players, trade through a GUI that makes the deal obvious before it completes.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="plugins" class="section">
+      <div class="shell">
+        <div class="section-intro" data-reveal style="--delay: 0;">
+          <div>
+            <span class="eyebrow">Plugin Breakdown</span>
+            <h2>The systems behind Tzatsiki SMP</h2>
+          </div>
+          <p>
+            Each plugin below solves a different part of survival. Together they create the fresh, slightly playful, high-polish feeling that gives the server its own personality.
+          </p>
+        </div>
+
+        <div class="plugins">
+          <article class="plugin-card" data-reveal style="--delay: 1;">
+            <div class="plugin-top">
+              <div>
+                <span class="plugin-kicker">OreBetting</span>
+                <h3>Spin your ore haul</h3>
+                <p>
+                  OreBetting turns mining loot into a custom slot-style minigame. Players open <strong>/gamble</strong>, drop in supported ores, convert their value into spins, and roll for prizes inside a black-themed chest GUI with smooth scrolling animation.
+                </p>
+              </div>
+            </div>
+
+            <div class="plugin-grid">
+              <div class="detail-panel">
+                <h4>How it feels in-game</h4>
+                <p>
+                  The flow is simple: mine resources, bring them to the betting menu, and cash them in for spins. The plugin keeps leftover points, saved spins, and pending rewards even if a player logs out, closes the GUI, or the server restarts.
+                </p>
+                <ul class="bullet-list">
+                  <li>Supported items are auto-detected when placed into the input slot.</li>
+                  <li>The lime Convert &amp; Spin button also becomes the collect button when a prize is waiting.</li>
+                  <li>If inventory is full, rewards are dropped safely in front of the player instead of disappearing.</li>
+                  <li>Admins manage prize chances in-game with protection against going over 100% total chance.</li>
+                </ul>
+                <div class="command-row">
+                  <span class="command">/gamble</span>
+                  <span class="command">/chance &lt;0-100&gt;</span>
+                  <span class="command">/chance</span>
+                  <span class="command">/d</span>
+                  <span class="command">/de</span>
+                </div>
+              </div>
+
+              <div class="side-panel">
+                <h4>Default currency setup</h4>
+                <ul class="bullet-list">
+                  <li>Diamond: 6 points</li>
+                  <li>Netherite Ingot: 42 points</li>
+                  <li>Coal: 0.01 points</li>
+                  <li>Iron Ingot: 0.001 points</li>
+                  <li>Gold Ingot: 0.001 points</li>
+                  <li>6 points = 1 spin</li>
+                </ul>
+
+                <div class="modes">
+                  <div class="mode-card">
+                    <strong>Red Auto Spin</strong>
+                    <span>Manual mode. Players spin and collect everything themselves.</span>
+                  </div>
+                  <div class="mode-card">
+                    <strong>Purple Auto Spin</strong>
+                    <span>Full auto. The plugin spins, claims rewards, and continues automatically.</span>
+                  </div>
+                  <div class="mode-card">
+                    <strong>Orange Auto Spin</strong>
+                    <span>Auto after claim. Players collect manually, then the next spin starts on its own.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="plugin-card" data-reveal style="--delay: 2;">
+            <div class="plugin-top">
+              <div>
+                <span class="plugin-kicker">AmethystTools</span>
+                <h3>Custom tools with real gameplay impact</h3>
+                <p>
+                  AmethystTools adds special items that make survival feel sharper and more magical. Instead of being decorative, every item changes how players mine, gather, transport mobs, or manage consumables.
+                </p>
+              </div>
+            </div>
+
+            <div class="sub-grid">
+              <div class="sub-card">
+                <h4>Amethyst Pickaxe</h4>
+                <p>
+                  Breaks a 3x3 area centered on the block you mine, perfect for fast tunnels and stone clearing. It respects unbreakable blocks and loses exactly 1 durability per block actually broken, with Unbreaking support built in.
+                </p>
+              </div>
+              <div class="sub-card">
+                <h4>Amethyst Axe</h4>
+                <p>
+                  Acts as a tree feller that follows connected logs automatically, up to 45 logs per swing. It also uses exact durability loss per log broken and plays amethyst-themed particles and sounds.
+                </p>
+              </div>
+              <div class="sub-card">
+                <h4>Amethyst Lead</h4>
+                <p>
+                  Captures non-player mobs and stores them as custom spawn eggs. Each lead can hold up to 2 mobs, has a 1 minute cooldown, blocks boss captures, and summons mobs through a 5 second purple ritual instead of instant spawning.
+                </p>
+              </div>
+              <div class="sub-card">
+                <h4>Reusable consumables</h4>
+                <p>
+                  The <strong>/duration</strong> command lets admins turn potions or milk buckets into multi-use or even infinite-use items, while keeping their normal drink behavior and effects.
+                </p>
+              </div>
+            </div>
+
+            <div class="detail-panel" style="margin-top: 18px;">
+              <h4>Why it matters</h4>
+              <p>
+                This plugin speeds up survival in satisfying ways without abandoning vanilla logic. It still fires normal block break events for extra broken blocks, which helps it stay friendly with protection plugins and region systems.
+              </p>
+              <div class="command-row">
+                <span class="command">/duration infinite</span>
+                <span class="command">/duration &lt;number&gt;</span>
+                <span class="command">/amethysttools</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="plugin-card" data-reveal style="--delay: 3;">
+            <div class="plugin-top">
+              <div>
+                <span class="plugin-kicker">PlayerWarps</span>
+                <h3>Movement that feels guided, not messy</h3>
+                <p>
+                  PlayerWarps keeps teleportation simple by putting warps and homes into GUI menus. Players do not need to memorize a wall of commands, and teleporting feels clearer thanks to countdowns, sounds, and movement cancel rules.
+                </p>
+              </div>
+            </div>
+
+            <div class="plugin-grid">
+              <div class="detail-panel">
+                <h4>Public warps</h4>
+                <p>
+                  Opening <strong>/warp</strong> or <strong>/warps</strong> shows a menu of public locations. Each warp displays its name, world, and coordinates, and clicking it starts a 7 second teleport countdown instead of an instant jump.
+                </p>
+                <ul class="bullet-list">
+                  <li>A note block sound plays every second during the countdown.</li>
+                  <li>Moving 2 blocks or more cancels the teleport.</li>
+                  <li>Cancelled teleports play a villager "no" sound.</li>
+                  <li>Successful teleports play the enderman teleport sound.</li>
+                </ul>
+                <div class="command-row">
+                  <span class="command">/warp</span>
+                  <span class="command">/warps</span>
+                </div>
+              </div>
+
+              <div class="side-panel">
+                <h4>Personal homes</h4>
+                <p>
+                  Players get four home slots inside the <strong>/home</strong> or <strong>/homes</strong> menu. Empty homes show as gray beds, saved homes show as white beds, and delete controls use a two-click red dye confirmation so removals feel deliberate.
+                </p>
+                <ul class="bullet-list">
+                  <li>Click a gray bed to save your current location there.</li>
+                  <li>Click a white bed to teleport back to that home.</li>
+                  <li>Hover a bed and press <strong>Q</strong> to rename the home through chat.</li>
+                  <li>Use custom names like Base, Village, Spawner, or Mine for easier organization.</li>
+                </ul>
+                <div class="command-row">
+                  <span class="command">/home</span>
+                  <span class="command">/homes</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="plugin-card" data-reveal style="--delay: 4;">
+            <div class="plugin-top">
+              <div>
+                <span class="plugin-kicker">SimpleTrade</span>
+                <h3>Player trading without scams or confusion</h3>
+                <p>
+                  SimpleTrade is a lightweight item-for-item trading system made for fast, safe exchanges. No economy plugin, no pricing setup, and no awkward drop trading on the ground.
+                </p>
+              </div>
+            </div>
+
+            <div class="plugin-grid">
+              <div class="detail-panel">
+                <h4>Trade flow</h4>
+                <p>
+                  One player sends <strong>/trade &lt;player&gt;</strong>, the other accepts or denies, and both players open the same shared GUI. Each side gets six trade slots and a ready button so the deal is obvious from start to finish.
+                </p>
+                <ul class="bullet-list">
+                  <li>If anything changes before completion, the ready state resets automatically.</li>
+                  <li>The plugin checks inventory space before finalizing the swap.</li>
+                  <li>Ignored requests expire on their own.</li>
+                  <li>Trades can be cancelled while pending or active.</li>
+                </ul>
+                <div class="command-row">
+                  <span class="command">/trade &lt;player&gt;</span>
+                  <span class="command">/trade accept [player]</span>
+                  <span class="command">/trade deny [player]</span>
+                  <span class="command">/trade cancel</span>
+                </div>
+              </div>
+
+              <div class="side-panel">
+                <h4>Safety checks</h4>
+                <div class="trade-checks">
+                  <div class="check-card">
+                    <strong>Anti swap protection</strong>
+                    <span>Ready status resets if a player edits the deal, so nobody can change items at the last second.</span>
+                  </div>
+                  <div class="check-card">
+                    <strong>Inventory validation</strong>
+                    <span>The exchange only finishes if both inventories have space for the incoming items.</span>
+                  </div>
+                  <div class="check-card">
+                    <strong>Disconnect safety</strong>
+                    <span>Items are returned if a player closes the menu or leaves the server mid-trade.</span>
+                  </div>
+                  <div class="check-card">
+                    <strong>Simple by design</strong>
+                    <span>Item-for-item trading keeps it clean without money systems or extra economy dependencies.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="join" class="cta">
+      <div class="shell">
+        <article class="cta-card" data-reveal style="--delay: 0;">
+          <span class="eyebrow">Server Feel</span>
+          <h2>Fresh, flavorful, and built to be played</h2>
+          <p>
+            Tzatsiki SMP is survival with texture. The vibe is bright and playful, but the systems are serious: your tools matter, your loot has extra purpose, your travel is streamlined, and your trades are protected. It feels less like a pile of plugins and more like one coherent server identity.
+          </p>
+          <p class="footer-note">
+            Think white stone, sea breeze, herb garden energy, and custom mechanics that stay useful every time players log in.
+          </p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      }
+    }, { threshold: 0.18 });
+
+    document.querySelectorAll("[data-reveal]").forEach((element) => {
+      observer.observe(element);
+    });
+  </script>
+</body>
+</html>
